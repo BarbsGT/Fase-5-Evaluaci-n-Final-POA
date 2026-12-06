@@ -1,31 +1,37 @@
 """
 ===============================================================================
 UNAD - Universidad Nacional Abierta y a Distancia
-Escuela de Ciencias Basicas, Tecnologia e Ingenieria (ECBTI)
-Programa: Ingenieria de Sistemas
-Curso: Fundamentos de Programacion (Codigo: 213022)
-Fase 5 - Evaluacion Final POA
+Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)
+Programa: Ingeniería de Sistemas
+Curso: Fundamentos de Programación (Código: 213022)
+Fase 5 - Evaluación Final POA
 
 Problema 5: Horas semanales por recurso
 ===============================================================================
-Descripcion:
+Descripción:
 Programa que procesa una matriz con el registro de horas trabajadas por 4 recursos
 durante la semana (Lunes a Viernes). Calcula el total de horas semanales trabajadas
 por cada persona y clasifica la jornada laboral en:
   - "Sobretiempo" (si el total de horas semanales es mayor a 40 horas).
-  - "Horario estandar" (si el total de horas no excede las 40 horas).
+  - "Horario estándar" (si el total de horas no excede las 40 horas).
+
+Entrada:
+Matriz con el formato [Nombre del recurso, Lunes, Martes, Miércoles, Jueves, Viernes].
+
+Salida:
+Nombre del recurso, total de horas semanales trabajadas y clasificación de la jornada.
 ===============================================================================
 """
 
 
 def calcular_y_clasificar_jornada(matriz_recursos):
     """
-    Funcion que recorre la matriz de recursos, calcula el total de horas semanales
-    trabajadas por cada uno y determina la clasificacion de su jornada laboral.
+    Función que recorre la matriz de recursos, calcula el total de horas semanales
+    trabajadas por cada uno y determina la clasificación de su jornada laboral.
 
-    Parametros:
+    Parámetros:
         matriz_recursos (list): Matriz de 4x6 con formato:
-            [Nombre, Lunes, Martes, Miercoles, Jueves, Viernes]
+            [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
 
     Retorna:
         list: Lista de diccionarios con los resultados procesados por recurso.
@@ -40,7 +46,7 @@ def calcular_y_clasificar_jornada(matriz_recursos):
         if total_horas > 40:
             clasificacion = "Sobretiempo"
         else:
-            clasificacion = "Horario estandar"
+            clasificacion = "Horario estándar"
 
         resultados.append(
             {
@@ -54,11 +60,11 @@ def calcular_y_clasificar_jornada(matriz_recursos):
 
 
 def mostrar_informe(resultados):
-    """Imprime en pantalla el informe detallado por recurso."""
+    """Imprime en pantalla el informe final por cada recurso."""
     print("=" * 65)
-    print("       INFORME DE HORAS SEMANALES Y CLASIFICACION DE JORNADA")
+    print("       INFORME DE HORAS SEMANALES Y CLASIFICACIÓN DE JORNADA")
     print("=" * 65)
-    print(f"{'Recurso / Empleado':<25} | {'Total Horas':<15} | {'Clasificacion':<18}")
+    print(f"{'Recurso / Empleado':<25} | {'Total Horas':<15} | {'Clasificación':<18}")
     print("-" * 65)
 
     for item in resultados:
@@ -70,11 +76,12 @@ def mostrar_informe(resultados):
 
 
 def main():
+    """Define la matriz de entrada, procesa los datos y presenta el informe."""
     matriz_recursos = [
-        ["Carlos Mendoza", 8.0, 9.0, 8.5, 9.0, 8.0],
-        ["Ana Maria Gomez", 8.0, 8.0, 7.5, 8.0, 8.0],
-        ["Juan Pablo Rodriguez", 9.0, 9.5, 9.0, 8.5, 9.0],
-        ["Laura Sofia Torres", 8.0, 8.0, 8.0, 8.0, 8.0],
+        ["Carlos Mendoza", 8.0, 9.0, 8.5, 9.0, 8.0],  # Total: 42.5
+        ["Ana María Gómez", 8.0, 8.0, 7.5, 8.0, 8.0],  # Total: 39.5
+        ["Juan Pablo Rodríguez", 9.0, 9.5, 9.0, 8.5, 9.0],  # Total: 45.0
+        ["Laura Sofia Torres", 8.0, 8.0, 8.0, 8.0, 8.0],  # Total: 40.0
     ]
 
     resultados = calcular_y_clasificar_jornada(matriz_recursos)
